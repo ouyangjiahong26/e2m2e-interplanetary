@@ -1,0 +1,6 @@
+NOTICE
+======
+
+本仓库代码、测试与文档迁自 ouyangjiahong26/e2m2e，原仓库按 Apache License 2.0 授权。
+本仓库按 Apache License 2.0 授权，条款全文见 LICENSE。
+运行时依赖的 e2m2e、numpy、scipy 与 pydantic 等第三方组件按其各自许可证授权。

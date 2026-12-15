@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "e2m2e-interplanetary"
+version = "0.1.0"
+description = "行星际借力与低推力预设计工具集，依赖 e2m2e 的动力学与数值能力"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "ouyangjiahong", email = "ouyangjiahong22@nudt.edu.cn"},
+]
+dependencies = [
+    "e2m2e>=5.14.0",
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "pydantic>=2.13.5",
+]
+
+[project.urls]
+Repository = "https://github.com/ouyangjiahong26/e2m2e-interplanetary"
+Issues = "https://github.com/ouyangjiahong26/e2m2e-interplanetary/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+strict_markers = true
+markers = [
+    "low_thrust: 低推力相关测试",
+    "spice: 依赖 SPICE 内核的测试",
+    "theory: 数理与物理理论解析对照",
+    "integrator: 积分器算法测试",
+    "force: 力模型测试",
+    "data: 数据层测试",
+    "orchestration: 算法编排测试",
+    "interface: 接口行为测试",
+    "aux: 工具与辅助测试",
+]
